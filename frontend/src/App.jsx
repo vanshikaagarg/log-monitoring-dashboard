@@ -19,7 +19,7 @@ useEffect(() => {
     try {
       setLoading(true);
 
-      const response = await fetch("http://localhost:5000/api/logs");
+      const response = await fetch("https://log-monitoring-dashboard-pqy0.onrender.com/api/logs");
 
       if (!response.ok) {
         throw new Error("Failed to fetch logs");
@@ -41,7 +41,7 @@ useEffect(() => {
   if (!message.trim()) return;
 
   try {
-    const response = await fetch("http://localhost:5000/api/logs", {
+    const response = await fetch("https://log-monitoring-dashboard-pqy0.onrender.com/api/logs", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -73,7 +73,7 @@ setError("");
     return matchesSearch && matchesFilter;
   });
 useEffect(() => {
-  const socket = io("http://localhost:5000");
+  const socket = io("https://log-monitoring-dashboard-pqy0.onrender.com");
 
   socket.on("newLog", (newLog) => {
     setLogs((previousLogs) => {
